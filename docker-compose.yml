@@ -1,0 +1,34 @@
+
+# version: '3.8'
+
+services:
+  backend:
+    build:
+
+      context: ./cdsh_backend
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      SECRET_KEY: ${SECRET_KEY}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
+
+    # command: sh -c "python run.py" # Default command
+    # If you want to seed data on the first run, you can use:
+    # command: sh -c "./seed_data.sh && python run.py"
+    restart: always
+
+  frontend:
+    build:
+      context: ./cdsh-frontend
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    environment:
+      VITE_API_URL: ${VITE_API_URL}
+    depends_on:
+      - backend
+    restart: always
+
+

@@ -1,0 +1,11 @@
+# Backend (Flask)
+cdsh_backend/venv/
+cdsh_backend/.env
+
+# Frontend (React)
+cdsh-frontend/node_modules/
+cdsh-frontend/dist/
+cdsh-frontend/.webdev/
+
+# Global env file
+.env

@@ -1,0 +1,332 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/*
+ * StudentNotifications.css
+ * Prefix: .sn-*  (student-notifications)
+ * Shares the same CSS variable vocabulary as StudentProfile / other pages.
+ */
+
+/* ─── Root ───────────────────────────────────────────────────────────────────── */
+.sn-root {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  min-height: 100vh;
+  padding-bottom: 56px;
+}
+
+/* ─── Page header row ────────────────────────────────────────────────────────── */
+.sn-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+.sn-page-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 6px;
+  letter-spacing: -0.01em;
+}
+.sn-page-subtitle {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  margin: 0;
+  max-width: 500px;
+  line-height: 1.55;
+}
+
+/* unread counter + action */
+.sn-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+.sn-unread-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--warm-white);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 8px 18px;
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+.sn-unread-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  margin-bottom: 2px;
+}
+.sn-unread-count {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
+}
+.sn-unread-count.has-unread { color: var(--amber); }
+
+/* mark-all button */
+.sn-mark-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 20px;
+  border-radius: 100px;
+  border: 1px solid rgba(26, 23, 20, 0.18);
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.sn-mark-all-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.sn-mark-all-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ─── Filter chips ───────────────────────────────────────────────────────────── */
+.sn-filter-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.sn-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 16px;
+  border-radius: 100px;
+  border: 1px solid rgba(26, 23, 20, 0.14);
+  background: var(--warm-white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: all 0.18s;
+  text-transform: capitalize;
+}
+.sn-filter-chip:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.sn-filter-chip.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.sn-filter-chip-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 100px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: rgba(26, 23, 20, 0.1);
+  color: inherit;
+}
+.sn-filter-chip.active .sn-filter-chip-count {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* ─── Notification card ──────────────────────────────────────────────────────── */
+.sn-card {
+  background: var(--warm-white);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s, border-color 0.2s;
+  position: relative;
+}
+.sn-card:hover { box-shadow: var(--shadow-md); }
+
+/* unread indicator: amber left accent */
+.sn-card.unread {
+  border-left: 3px solid var(--amber);
+  padding-left: 21px; /* compensate 1px extra border */
+}
+.sn-card.read {
+  opacity: 0.8;
+}
+
+.sn-card-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* icon bubble */
+.sn-icon-bubble {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+/* per-type colours */
+.sn-icon-success  { background: var(--green-light,  #d4f0e0); color: var(--green,  #2a7c4a); border-color: rgba(42,124,74,.15);  }
+.sn-icon-alert    { background: var(--rose-light);             color: var(--rose);             border-color: rgba(168,70,58,.15); }
+.sn-icon-achievement { background: var(--amber-subtle);        color: var(--amber);            border-color: rgba(201,124,42,.2); }
+.sn-icon-application { background: rgba(26,23,20,.06);        color: var(--ink-muted);        border-color: rgba(26,23,20,.1);  }
+.sn-icon-event    { background: var(--teal-light);             color: var(--teal);             border-color: rgba(42,124,124,.15);}
+.sn-icon-message  { background: rgba(42,100,160,.08);          color: #2a64a0;                 border-color: rgba(42,100,160,.15);}
+.sn-icon-info     { background: rgba(26,23,20,.05);            color: var(--ink-faint);        border-color: rgba(26,23,20,.08); }
+
+.sn-card-body { flex: 1; min-width: 0; }
+
+.sn-card-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.sn-card-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sn-card-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* type badge */
+.sn-type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+}
+.sn-badge-success     { background: var(--green-light,#d4f0e0); color: var(--green,#2a7c4a); border: 1px solid rgba(42,124,74,.2); }
+.sn-badge-alert       { background: var(--rose-light);           color: var(--rose);           border: 1px solid rgba(168,70,58,.2); }
+.sn-badge-achievement { background: var(--amber-subtle);         color: var(--amber);          border: 1px solid rgba(201,124,42,.25); }
+.sn-badge-application { background: rgba(26,23,20,.06);         color: var(--ink-muted);      border: 1px solid rgba(26,23,20,.1); }
+.sn-badge-event       { background: var(--teal-light);           color: var(--teal);           border: 1px solid rgba(42,124,124,.2); }
+.sn-badge-message     { background: rgba(42,100,160,.08);        color: #2a64a0;               border: 1px solid rgba(42,100,160,.2); }
+.sn-badge-info        { background: rgba(26,23,20,.05);          color: var(--ink-faint);      border: 1px solid rgba(26,23,20,.08); }
+
+/* "New" dot badge */
+.sn-new-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 100px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: var(--amber);
+  color: #fff;
+}
+
+/* mark as read button */
+.sn-mark-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  border: 1px solid rgba(26, 23, 20, 0.15);
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.sn-mark-btn:hover { border-color: var(--amber); color: var(--amber); }
+.sn-mark-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.sn-card-message {
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  line-height: 1.65;
+  margin: 0 0 10px;
+}
+.sn-card-time {
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+}
+
+/* ─── Empty state ────────────────────────────────────────────────────────────── */
+.sn-empty {
+  background: var(--warm-white);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 60px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+.sn-empty-icon {
+  width: 52px; height: 52px;
+  border-radius: 14px;
+  background: var(--amber-subtle);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 16px;
+  color: var(--amber);
+}
+.sn-empty-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.125rem; font-weight: 600;
+  color: var(--ink); margin: 0 0 8px;
+}
+.sn-empty-text {
+  font-size: 0.875rem; color: var(--ink-muted);
+  margin: 0 auto; max-width: 380px; line-height: 1.6;
+}
+
+/* ─── Loader ─────────────────────────────────────────────────────────────────── */
+.sn-loader { display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 14px; min-height: 60vh; }
+.sn-loader-dots { display: flex; gap: 6px; }
+.sn-loader-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); animation: sn-pulse 1.2s ease-in-out infinite; }
+.sn-loader-dot:nth-child(2) { animation-delay: 0.2s; }
+.sn-loader-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes sn-pulse { 0%,100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
+
+/* ─── Animations ─────────────────────────────────────────────────────────────── */
+@keyframes sn-fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.sn-animate { animation: sn-fadeUp 0.35s ease both; }
+.sn-animate-d1 { animation-delay: 0.04s; }
+.sn-animate-d2 { animation-delay: 0.08s; }
+.sn-animate-d3 { animation-delay: 0.12s; }
+.sn-animate-d4 { animation-delay: 0.16s; }
+
+/* ─── Responsive ─────────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .sn-header-row { flex-direction: column; }
+  .sn-header-actions { width: 100%; justify-content: space-between; }
+  .sn-card.unread { border-left-width: 3px; }
+}
